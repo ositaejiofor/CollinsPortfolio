@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Collins Ejiofor | Software Developer & EAGLE-TECH Founder{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPMENT & TECHNOLOGY</span>
+
+            <h1>
+                Building digital
+                <span class="gradient-text">experiences</span>
+                that matter.
+            </h1>
+
+            <p class="hero-description">
+                I'm Collins Ejiofor, a software developer and founder of
+                EAGLE-TECH. I build web applications, digital platforms
+                and technology solutions designed to solve real problems.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button button-primary" href="#projects">Explore my work <span>→</span></a>
+                <a class="button button-secondary" href="#about">Discover my story</a>
+            </div>
+
+            <div class="hero-caption">
+                <span>PYTHON</span>
+                <span>DJANGO</span>
+                <span>FINTECH</span>
+                <span>WEB TECHNOLOGY</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="visual-top">
+                    <span class="visual-label">DEVELOPER PROFILE</span>
+                    <span class="visual-indicator"></span>
+                </div>
+
+                <div class="profile-monogram">CE</div>
+
+                <h2>Collins Ejiofor</h2>
+                <p>Software Developer</p>
+
+                <div class="visual-divider"></div>
+
+                <div class="visual-stat">
+                    <span>Engineering</span>
+                    <strong>Web &amp; Software</strong>
+                </div>
+                <div class="visual-stat">
+                    <span>Innovation</span>
+                    <strong>Digital Solutions</strong>
+                </div>
+                <div class="visual-stat">
+                    <span>Business</span>
+                    <strong>EAGLE-TECH</strong>
+                </div>
+            </div>
+            <div class="floating-code">&lt;build /&gt;</div>
+        </div>
+    </div>
+</section>
+
+<section class="intro-strip">
+    <div class="container intro-content">
+        <p>TURNING IDEAS INTO FUNCTIONAL TECHNOLOGY.</p>
+        <span>THINK. BUILD. INNOVATE.</span>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <span class="section-kicker">01 / ABOUT ME</span>
+        <h2 class="section-title">Technology with <span class="accent">purpose.</span></h2>
+
+        <div class="about-grid">
+            <div>
+                <p class="large-copy">
+                    I believe technology should do more than look impressive.
+                    It should solve problems, empower people and create
+                    meaningful opportunities.
+                </p>
+            </div>
+
+            <div class="about-description">
+                <p>
+                    My work focuses on software development, web platforms
+                    and emerging digital technologies. Through personal
+                    projects and EAGLE-TECH, I explore practical ways to
+                    transform ideas into useful digital products.
+                </p>
+                <p>
+                    I enjoy learning, engineering solutions and continuously
+                    improving the way technology serves people and businesses.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section expertise-section" id="expertise">
+    <div class="container">
+        <span class="section-kicker">02 / WHAT I DO</span>
+        <h2 class="section-title">Areas of <span class="accent">expertise.</span></h2>
+
+        <div class="expertise-grid">
+            <article class="expertise-card">
+                <span class="card-number">01</span>
+                <div class="card-icon">⌘</div>
+                <h3>Software Development</h3>
+                <p>Building structured applications, backend systems and practical software solutions.</p>
+                <span class="card-tag">PYTHON · DJANGO</span>
+            </article>
+
+            <article class="expertise-card">
+                <span class="card-number">02</span>
+                <div class="card-icon">◈</div>
+                <h3>Web Applications</h3>
+                <p>Developing responsive websites, content platforms and application interfaces.</p>
+                <span class="card-tag">WEB · APIs · CMS</span>
+            </article>
+
+            <article class="expertise-card">
+                <span class="card-number">03</span>
+                <div class="card-icon">◇</div>
+                <h3>Fintech &amp; Blockchain</h3>
+                <p>Exploring digital wallets, financial technology and blockchain-powered applications.</p>
+                <span class="card-tag">FINTECH · BLOCKCHAIN</span>
+            </article>
+
+            <article class="expertise-card">
+                <span class="card-number">04</span>
+                <div class="card-icon">✳</div>
+                <h3>Technology Innovation</h3>
+                <p>Exploring technology-driven business solutions through EAGLE-TECH.</p>
+                <span class="card-tag">INNOVATION · EAGLE-TECH</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section projects-section" id="projects">
+    <div class="container">
+        <span class="section-kicker">03 / SELECTED WORK</span>
+        <h2 class="section-title">Projects I'm <span class="accent">building.</span></h2>
+
+        <p class="section-intro">
+            A selection of technology projects demonstrating my interests
+            in software engineering and digital innovation.
+        </p>
+
+        <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card">
+                <div class="project-visual {{ project.visual_style }}">
+                    <span class="project-symbol">{{ project.symbol|escape }}</span>
+                    <span class="project-category">{{ project.category|escape }}</span>
+                </div>
+                <div class="project-body">
+                    <span class="project-index">PROJECT {{ forloop.counter|stringformat:"02d" }}</span>
+                    <h3>{{ project.title|escape }}</h3>
+                    <p>{{ project.summary|escape }}</p>
+
+                    {% if project.technologies %}
+                    <div class="project-tags">
+                        {% for technology in project.technologies %}
+                        <span>{{ technology|escape }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <span class="project-status"> {{ project.status_label|upper }} </span>
+
+                    {% if project.project_url %}
+                    <p><a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">Visit project →</a></p>
+                    {% endif %}
+
+                    {% if project.source_url %}
+                    <p><a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">View source code →</a></p>
+                    {% endif %}
+                </div>
+            </article>
+            {% empty %}
+            <p class="section-intro">Portfolio projects will be published here soon.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section founder-section">
+    <div class="container founder-content">
+        <span class="section-kicker">04 / ENTREPRENEURSHIP</span>
+
+        <img
+            class="founder-logo"
+            src="{% static 'images/eagle-tech-logo.webp' %}"
+            alt="EAGLE-TECH logo"
+            loading="lazy"
+        >
+        <h2 class="section-title">Building with <span class="accent">EAGLE-TECH.</span></h2>
+        <p>
+            EAGLE-TECH represents my commitment to software development,
+            digital innovation and practical technology solutions for
+            individuals and businesses.
+        </p>
+        <span class="founder-label">FOUNDER &amp; TECHNOLOGY BUILDER</span>
+    </div>
+</section>
+
+
+<section class="section contact-section" id="contact">
+    <div class="container contact-content">
+        <span class="section-kicker">05 / GET IN TOUCH</span>
+        <h2 class="section-title">Have an idea? Let's <span class="accent">build it.</span></h2>
+
+        <p>
+            Interested in software development, technology collaboration
+            or a digital project? Get in touch.
+        </p>
+
+        <form
+            class="contact-form"
+            method="post"
+            action="{% url 'contact:submit' %}"
+        >
+            {% csrf_token %}
+
+            <div class="honeypot-field" aria-hidden="true">
+                {{ contact_form.website }}
+            </div>
+
+            {% if contact_form.non_field_errors %}
+            <div class="form-errors">
+                {{ contact_form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="{{ contact_form.name.id_for_label }}">Full name</label>
+                    {{ contact_form.name }}
+                    {{ contact_form.name.errors }}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ contact_form.email.id_for_label }}">Email address</label>
+                    {{ contact_form.email }}
+                    {{ contact_form.email.errors }}
+                </div>
+
+                <div class="form-field form-field-full">
+                    <label for="{{ contact_form.subject.id_for_label }}">Subject</label>
+                    {{ contact_form.subject }}
+                    {{ contact_form.subject.errors }}
+                </div>
+
+                <div class="form-field form-field-full">
+                    <label for="{{ contact_form.message.id_for_label }}">Your message</label>
+                    {{ contact_form.message }}
+                    {{ contact_form.message.errors }}
+                </div>
+            </div>
+
+            <button class="button button-primary contact-submit" type="submit">
+                SEND MESSAGE <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="contact-privacy">
+                Your message will be stored securely for review.
+            </p>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

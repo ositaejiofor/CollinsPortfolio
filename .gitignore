@@ -1,0 +1,41 @@
+﻿# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+db.sqlite3
+*.sqlite3
+*.db
+
+# Backups - preserve locally, never upload to GitHub
+backups/
+
+# Generated static files and uploaded media
+staticfiles/
+media/
+
+# Temporary implementation utility
+implement_contact_system.py
+
+# Testing and tooling
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db

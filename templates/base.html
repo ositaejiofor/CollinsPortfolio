@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Collins Ejiofor - Software Developer and Founder of EAGLE-TECH. Building web applications, digital platforms and technology solutions.">
+    <meta name="theme-color" content="#0b1120">
+    <title>{% block title %}Collins Ejiofor | Software Developer{% endblock %}</title>
+    <link rel="icon" type="image/webp" href="{% static 'images/eagle-tech-logo.webp' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="brand" href="{% url 'core:home' %}">
+            <span class="brand-mark">CE</span>
+            <span>COLLINS<span class="accent">.</span></span>
+            <img
+                class="brand-logo"
+                src="{% static 'images/eagle-tech-logo.webp' %}"
+                alt="EAGLE-TECH logo"
+            >
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#projects">Projects</a>
+            <a class="nav-contact" href="#contact">Let's talk</a>
+        </nav>
+    </div>
+</header>
+
+
+{% if messages %}
+<div class="container site-messages" aria-live="polite">
+    {% for message in messages %}
+    <div class="site-message {{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <img
+                class="footer-logo"
+                src="{% static 'images/eagle-tech-logo.webp' %}"
+                alt="EAGLE-TECH logo"
+                loading="lazy"
+            >
+            <div>
+                <strong>EAGLE-TECH</strong>
+                <p>? {% now "Y" %} Collins Ejiofor. All rights reserved.</p>
+            </div>
+        </div>
+        <p>Built with Python &amp; Django.</p>
+    </div>
+</footer>
+
+</body>
+</html>
