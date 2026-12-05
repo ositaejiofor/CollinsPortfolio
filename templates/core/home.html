@@ -148,11 +148,11 @@
 <section class="section projects-section" id="projects">
     <div class="container">
         <span class="section-kicker">03 / SELECTED WORK</span>
-        <h2 class="section-title">Projects I'm <span class="accent">building.</span></h2>
+        <h2 class="section-title">Selected <span class="accent">projects.</span></h2>
 
         <p class="section-intro">
-            A selection of technology projects demonstrating my interests
-            in software engineering and digital innovation.
+            Practical software projects exploring digital journalism,
+            fintech, backend engineering and emerging technology.
         </p>
 
         <div class="projects-grid">
@@ -162,8 +162,10 @@
                     <span class="project-symbol">{{ project.symbol|escape }}</span>
                     <span class="project-category">{{ project.category|escape }}</span>
                 </div>
+
                 <div class="project-body">
                     <span class="project-index">PROJECT {{ forloop.counter|stringformat:"02d" }}</span>
+
                     <h3>{{ project.title|escape }}</h3>
                     <p>{{ project.summary|escape }}</p>
 
@@ -175,14 +177,22 @@
                     </div>
                     {% endif %}
 
-                    <span class="project-status"> {{ project.status_label|upper }} </span>
+                    <span class="project-status">{{ project.status_label|upper }}</span>
 
-                    {% if project.project_url %}
-                    <p><a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">Visit project →</a></p>
-                    {% endif %}
+                    {% if project.project_url or project.source_url %}
+                    <div class="project-actions">
+                        {% if project.project_url %}
+                        <a class="project-action" href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">
+                            Visit project <span aria-hidden="true">?</span>
+                        </a>
+                        {% endif %}
 
-                    {% if project.source_url %}
-                    <p><a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">View source code →</a></p>
+                        {% if project.source_url %}
+                        <a class="project-action project-source-action" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">
+                            View source code <span aria-hidden="true">?</span>
+                        </a>
+                        {% endif %}
+                    </div>
                     {% endif %}
                 </div>
             </article>
