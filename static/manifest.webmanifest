@@ -1,0 +1,26 @@
+﻿{
+  "id": "/",
+  "name": "Collins Ejiofor | Backend Developer",
+  "short_name": "Collins",
+  "description": "Portfolio of Collins Ejiofor, Backend Developer and EAGLE-TECH founder.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/static/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
